@@ -9,7 +9,7 @@
 # Download
 [latest-pkg](http://trex-tgn.cisco.com/trex/release/latest)
 
-# Virtual-box 
+# TRex on you laptop (using VirtualBox OVA)
 
 [manual-html](http://trex-tgn.cisco.com/trex/doc/trex_vm_manual.html)
 
