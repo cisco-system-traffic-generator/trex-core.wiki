@@ -1,3 +1,11 @@
+#  How to build
+
+    cd linux_dpdk
+    ./b configure  (only once)
+    ./b build
+
+output in scripts folder 
+
 # Presentation
 [presentation](http://trex-tgn.cisco.com/trex/doc/trex_preso.html)
 # Manual
