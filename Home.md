@@ -15,7 +15,9 @@
 
 [manual-pdf](http://trex-tgn.cisco.com/trex/doc/trex_vm_manual.pdf)
 
+# Python API
 
+[python-html](http://trex-tgn.cisco.com/trex/doc/cp_docs)
  
 
 
