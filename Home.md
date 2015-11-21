@@ -5,8 +5,6 @@
     ./b build
 Build Output will be in "scripts" folder
 
-
-
 # Presentation
 
 [dpdk 2015 summit] (http://www.slideshare.net/harryvanhaaren/trex-traffig-gen-hanoch-haim)
