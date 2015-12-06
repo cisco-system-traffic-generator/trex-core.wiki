@@ -1,3 +1,7 @@
+# Release Notes
+[release-notes-html](http://trex-tgn.cisco.com/trex/doc/release_notes.html)
+
+
 #  How to build
 
     cd linux_dpdk
