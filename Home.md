@@ -37,4 +37,5 @@ Build Output will be in "scripts" folder
 # Python API
 
 [python-html](http://trex-tgn.cisco.com/trex/doc/cp_docs)
+[python-API-Stateful-getting-strated](http://trex-tgn.cisco.com/trex/doc/trex_control_plane_design_phase1.html)
  
