@@ -36,7 +36,7 @@ Build Output will be in "scripts" folder
 
 # TRex Sandbox 
 
-[Cisco DevNet](link:https://devnetsandbox.cisco.com/RM/Diagram/Index/2ec5952d-8bc5-4096-b327-c294acd9512d?diagramType=Topology)
+[Cisco DevNet](https://devnetsandbox.cisco.com/RM/Diagram/Index/2ec5952d-8bc5-4096-b327-c294acd9512d?diagramType=Topology)
 # Python API
 
 [Overview](http://trex-tgn.cisco.com/trex/doc/trex_control_plane_design_phase1.html)
