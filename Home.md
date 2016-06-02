@@ -2,9 +2,16 @@
 [release-notes-html](http://trex-tgn.cisco.com/trex/doc/release_notes.html)
 
 
-#  How to build
+#  How to build TRex
 
     cd linux_dpdk
+    ./b configure  (only once)
+    ./b build
+Build Output will be in "scripts" folder
+
+#  How to build simulator 
+
+    cd linux
     ./b configure  (only once)
     ./b build
 Build Output will be in "scripts" folder
