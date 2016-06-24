@@ -16,6 +16,10 @@ Build Output will be in "scripts" folder
     ./b build
 Build Output will be in "scripts" folder
 
+# Resource
+
+[links] (https://trex-tgn.cisco.com/trex/doc/)
+
 # Presentation
 
 [stateless support] (http://www.slideshare.net/HanochHaim/trex-realistic-traffic-generator-stateless-support)
