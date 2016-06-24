@@ -9,7 +9,7 @@
     ./b build
 Build Output will be in "scripts" folder
 
-#  How to build simulator 
+#  How to build TRex Simulator 
 
     cd linux
     ./b configure  (only once)
