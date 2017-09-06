@@ -54,4 +54,17 @@ Build Output will be in "scripts" folder
 
 [python-html](http://trex-tgn.cisco.com/trex/doc/cp_docs)
 
+# Running regression
+
+In case you did some change in code and/or want to check some new NIC, you can run our regression:
+1. Create TRex config file:
+    sudo ./dpdk_setup_ports.py -i
+2. Run TRex daemon:
+    sudo ./trex_daemon_server start
+3. Make a copy of directory with setup parameters:
+    automation/regression/setups/trex07
+4. Update yaml files in that directory if needed
+5. Run:
+    ./run_regression --cfg ./automation/regression/setups/<new dir>
+
  
