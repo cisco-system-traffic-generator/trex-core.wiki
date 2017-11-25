@@ -9,6 +9,12 @@
     ./b build
 Build Output will be in "scripts" folder
 
+## more options
+./b configure --sanitized 
+./b configure --gcc6
+./b configure --no-mlx
+./b configure --with-ntacc
+
 #  How to build TRex Simulator 
 
     cd linux
