@@ -24,7 +24,7 @@ Build Output will be in "scripts" folder
 
 from "scripts" folder
 
-./t-rex-64-debug-gdb [args]
+* ./t-rex-64-debug-gdb [args]
 
 this script will load set the patch to so and run gdb
 
