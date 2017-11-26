@@ -72,6 +72,6 @@ In case you did some change in code and/or want to check some new NIC, you can r
     automation/regression/setups/trex07
 4. Update yaml files in that directory if needed
 5. Run:
-    ./run_regression --cfg ./automation/regression/setups/<new dir>
+    ./run_regression --cfg ./automation/regression/setups/\<new dir>
 
  
