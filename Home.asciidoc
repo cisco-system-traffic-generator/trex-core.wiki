@@ -15,24 +15,35 @@ cd linux_dpdk
 Build Output will be in "scripts" folder
 
 == more options
-* ./b configure --sanitized 
-* ./b configure --gcc6
-* ./b configure --no-mlx
-* ./b configure --with-ntacc
+
+[source]
+----
+./b configure --sanitized 
+./b configure --gcc6
+./b configure --no-mlx
+./b configure --with-ntacc
+----
 
 = How to debug with gdb TRex
 
 from "scripts" folder
 
-* ./t-rex-64-debug-gdb [args]
+[source]
+----
+./t-rex-64-debug-gdb [args]
+----
 
 this script will load set the patch to so and run gdb
 
 = How to build TRex Simulator 
 
-    cd linux
-    ./b configure  (only once)
-    ./b build
+[source]
+----
+cd linux
+./b configure  (only once)
+./b build
+-----
+
 Build Output will be in "scripts" folder
 
 = Documentation
