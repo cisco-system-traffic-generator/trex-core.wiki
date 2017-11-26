@@ -20,6 +20,13 @@ Build Output will be in "scripts" folder
 * ./b configure --no-mlx
 * ./b configure --with-ntacc
 
+= How to debug with gdb TRex
+
+from "scripts" folder
+
+./t-rex-64-debug-gdb [args]
+
+this script will load set the patch to so and run gdb
 
 = How to build TRex Simulator 
 
