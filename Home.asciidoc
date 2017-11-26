@@ -42,7 +42,7 @@ this script will load set the patch to so and run gdb
 $cd linux
 $./b configure  (only once)
 $./b build
------
+----
 
 Build Output will be in "scripts" folder
 
@@ -53,7 +53,7 @@ Build Output will be in "scripts" folder
 $cd script
 $./bp-sim-64 --ut
 $./bp-sim-64-debug --ut
------
+----
 
 = Run simulation functional
 
@@ -62,8 +62,7 @@ $./bp-sim-64-debug --ut
 ----
 $cd script
 $ ./run_regression --func
------
-
+----
 
 
 = Documentation
