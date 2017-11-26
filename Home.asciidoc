@@ -7,9 +7,9 @@ link:http://trex-tgn.cisco.com/trex/doc/release_notes.html[release-notes-html]
 
 [source]
 ----
-cd linux_dpdk
-./b configure  (only once)
-./b build
+$cd linux_dpdk
+$./b configure  (only once)
+$./b build
 ----
 
 Build Output will be in "scripts" folder
@@ -18,10 +18,10 @@ Build Output will be in "scripts" folder
 
 [source]
 ----
-./b configure --sanitized 
-./b configure --gcc6
-./b configure --no-mlx
-./b configure --with-ntacc
+$./b configure --sanitized 
+$./b configure --gcc6
+$./b configure --no-mlx
+$./b configure --with-ntacc
 ----
 
 = How to debug with gdb TRex
@@ -30,7 +30,7 @@ from "scripts" folder
 
 [source]
 ----
-./t-rex-64-debug-gdb [args]
+$./t-rex-64-debug-gdb [args]
 ----
 
 this script will load set the patch to so and run gdb
@@ -39,12 +39,32 @@ this script will load set the patch to so and run gdb
 
 [source]
 ----
-cd linux
-./b configure  (only once)
-./b build
+$cd linux
+$./b configure  (only once)
+$./b build
 -----
 
 Build Output will be in "scripts" folder
+
+= Run simulation unit-test
+
+[source]
+----
+$cd script
+$./bp-sim-64 --ut
+$./bp-sim-64-debug --ut
+-----
+
+= Run simulation functional
+
+
+[source]
+----
+$cd script
+$ ./run_regression --func
+-----
+
+
 
 = Documentation
 
