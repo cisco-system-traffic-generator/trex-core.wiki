@@ -1,3 +1,6 @@
+= TRex wiki
+:toc:
+
 = Release Notes
 
 link:http://trex-tgn.cisco.com/trex/doc/release_notes.html[release-notes-html]
