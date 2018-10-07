@@ -47,6 +47,17 @@ $./b configure  (only once)
 $./b build
 ----
 
+
+= How to build doc
+
+[source]
+----
+$cd doc
+$./b configure  (only once)
+$./b build
+----
+
+
 Build Output will be in "scripts" folder
 
 = Run simulation unit-test
