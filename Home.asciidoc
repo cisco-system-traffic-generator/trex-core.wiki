@@ -181,7 +181,8 @@ see link:https://github.com/cisco-system-traffic-generator/trex-core/wiki/Regres
 
 =  Travis CI
 
-see here 
+see link:https://github.com/cisco-system-traffic-generator/trex-core/wiki/Travis-CI[Travis]
+
 
  
 
