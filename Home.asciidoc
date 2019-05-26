@@ -179,9 +179,13 @@ We had a plan to provide the ability to run any github remote branch against our
 
 see link:https://github.com/cisco-system-traffic-generator/trex-core/wiki/Regression-and-Setups[Setups] 
 
+
 =  Travis CI
 
 see link:https://github.com/cisco-system-traffic-generator/trex-core/wiki/Travis-CI[Travis]
+
+see link:https://github.com/cisco-system-traffic-generator/trex-core/wiki/Travis-CI-Reports[Reports structure]
+
 
 
  
