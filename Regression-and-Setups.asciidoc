@@ -5,6 +5,16 @@ link:https://github.com/cisco-system-traffic-generator/trex-core/tree/master/scr
 
 The configuration file includes cores, loopback, test performance results etc 
 
+.trex-08 example 
+[source,yaml]
+--------------
+trex:
+  hostname       : csi-trex-08
+  cores          : 7
+  modes          : ['loopback']
+  trex_add_args  : '--x710-reset-threshold 10000000'
+--------------
+
 
 
 # Hardware Regression setups 
