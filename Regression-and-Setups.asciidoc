@@ -3,9 +3,12 @@
 
 link:https://github.com/cisco-system-traffic-generator/trex-core/tree/master/scripts/automation/regression/setups[configuration file per setup can be found here]
 
-The configuration file include, cores, loopback, test performance results etc 
+The configuration file includes cores, loopback, test performance results etc 
+
+
 
 # Hardware Regression setups 
+
 
 .Regression setups
 [options="header",cols="4,1,1,1,2"]
