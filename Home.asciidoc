@@ -177,4 +177,11 @@ We had a plan to provide the ability to run any github remote branch against our
 
 == Setups
 
-see link:
+see link:https://github.com/cisco-system-traffic-generator/trex-core/wiki/Regression-and-Setups[Setups] 
+
+== Travis CI
+
+1. Each PR will be tested aginst all the setups 
+2. Time is about 1.5 hours for a full regression on all the setups however in case there is an internal run it could be more (3 hours worse)
+3. 
+
