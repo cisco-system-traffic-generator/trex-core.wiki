@@ -1,29 +1,35 @@
 
-# Regression
+# Configuration file 
+
+link:https://github.com/cisco-system-traffic-generator/trex-core/tree/master/scripts/automation/regression/setups[configuration file per setup can be found here]
+
+The configuration file include, cores, loopback, test performance results etc 
+
+# Hardware Regression setups 
 
 .Regression setups
-[options="header",cols="2,1,1,1,2"]
+[options="header",cols="4,1,1,1,2"]
 |=================
 | setup          | bare meta | os |NIC|Description  
-|  csi-trex-07  | +|CentOS 7 | 1 x Connect4 |  Loopback
-|  csi-trex-08  | +|CentOS 7.4 |2 x Intel 40G (2x2)| Loopback, *special XL710* features (hw counters)
-|  csi-trex-09  | +|CentOS 7.4 | 2 x X710 (2x4) | Loopback
-|  csi-trex-11  | ESXi 5.5 |Ubuntu 14 | 1xVIC 40G VIC1835 2QSFP+ | Loopback
-|  csi-trex-17  | ESXi 5.5 |Fedora 21 | 2xE1000| Loopback vswitch 
-|  csi-trex-16  | ESXi 5.5 |Fedora 23 | veth pair | Loopback vswitch 
-|  csi-trex-15  | ESXi 5.5 |Ubuntu 16 | veth pair | Loopback vswitch 
-|  csi-trex-12  | + |Ubuntu 16 | 3 x I350(3x4)  | Loopback 
-|  csi-trex-24  | Proxmox | Ubuntu 16 | 2 x Virtio | Loopback 
-|  csi-trex-25  | + | CentOS 7.6 | 2 x  I350 (2x4) | ASR1004
-|  csi-trex-14  | + | Ubuntu 14 | 1 x  igbe  (1x2) | ASR1001x 
-|  csi-trex-21 | KVM | CentOS 7.3 | 4 x IXGBE VF | 2 VFs from first interface in loopback, 1 from first with 1 from second 
-|  csi-trex-22 | KVM | CentOS 7.3 | 4 x XL710 VF | Multi-RX-Queue,2 VFs from first interface in loopback, 1 from first with 1 from second 
-|  csi-trex-23 | KVM | CentOS 7.3 | 4 x Connect4 VF | 2 VFs from first interface in loopback, 1 from first with 1 from second 
-|  csi-trex-19 | + | CentOS 7.3 | 1 x CX-5 (1x2) | Loopback 
-|  csi-kiwi-02 | + | Fedora 18 | 2 x ixgbe(2x2) | ESP200 ASR1K 
-|  csi-kiwi-04 | ESXi 5.5 | Ubuntu 14 | 2 x VMXNET3 | Loopback ,Multi-RX-Queue
-|  csi-trex-41 | + | CentOS 7.3 | 2 x Napatech 100G (2x1) | Loopback 
-|  csi-trex-06 | ESXi 5.5 | UUbuntu 16 | 2 x E1000 | Loopback  
+| trex-07  | +|CentOS 7 | 1 x Connect4 |  Loopback
+| trex-08  | +|CentOS 7.4 |2 x Intel 40G (2x2)| Loopback, *special XL710* features (hw counters)
+| trex-09  | +|CentOS 7.4 | 2 x X710 (2x4) | Loopback
+| trex-11  | ESXi 5.5 |Ubuntu 14 | 1xVIC 40G VIC1835 2QSFP+ | Loopback
+| trex-17  | ESXi 5.5 |Fedora 21 | 2xE1000| Loopback vswitch 
+| trex-16  | ESXi 5.5 |Fedora 23 | veth pair | Loopback vswitch 
+| trex-15  | ESXi 5.5 |Ubuntu 16 | veth pair | Loopback vswitch 
+| trex-12  | + |Ubuntu 16 | 3 x I350(3x4)  | Loopback 
+| trex-24  | Proxmox | Ubuntu 16 | 2 x Virtio | Loopback 
+| trex-25  | + | CentOS 7.6 | 2 x  I350 (2x4) | ASR1004
+| trex-14  | + | Ubuntu 14 | 1 x  igbe  (1x2) | ASR1001x 
+| trex-21 | KVM | CentOS 7.3 | 4 x IXGBE VF | 2 VFs from first interface in loopback, 1 from first with 1 from second 
+| trex-22 | KVM | CentOS 7.3 | 4 x XL710 VF | Multi-RX-Queue,2 VFs from first interface in loopback, 1 from first with 1 from second 
+| trex-23 | KVM | CentOS 7.3 | 4 x Connect4 VF | 2 VFs from first interface in loopback, 1 from first with 1 from second 
+| trex-19 | + | CentOS 7.3 | 1 x CX-5 (1x2) | Loopback 
+| kiwi-02 | + | Fedora 18 | 2 x ixgbe(2x2) | ESP200 ASR1K 
+| kiwi-04 | ESXi 5.5 | Ubuntu 14 | 2 x VMXNET3 | Loopback ,Multi-RX-Queue
+| trex-41 | + | CentOS 7.3 | 2 x Napatech 100G (2x1) | Loopback 
+| trex-06 | ESXi 5.5 | UUbuntu 16 | 2 x E1000 | Loopback  
 |=========================================================================
 
 
