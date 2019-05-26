@@ -1,0 +1,19 @@
+
+# Good report 
+
+image::https://user-images.githubusercontent.com/13034429/58379226-b4247700-7fa9-11e9-9753-1a8be890032d.png[good report]
+
+
+# Report with a breakage  
+
+image::https://user-images.githubusercontent.com/13034429/58379296-3f057180-7faa-11e9-8cc4-9e72b5a7cf18.png[title="broken"]
+
+It is posible to press each setup to see the full log. 
+The HTML include all the information 
+
+# Report with one issues
+
+There is false positive 1/20 
+
+image::https://user-images.githubusercontent.com/13034429/58379249-f51c8b80-7fa9-11e9-8e59-743ea03f1e9c.png[title="one issue"]
+
