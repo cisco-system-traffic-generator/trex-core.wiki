@@ -177,28 +177,4 @@ We had a plan to provide the ability to run any github remote branch against our
 
 == Setups
 
-[source]
-----
-csi-trex-11, bare-meta,  VIC13xx
-csi-trex-07, CentOS 7.5,bare-meta,  Mellanox CX-4
-csi-trex-19, CentOS 7.5,bare-meta,  Mellanox CX-5
-*csi-trex-09* CentOS 7.4, 2 x 10G (X710) (8 interfaces)
-*csi-trex-08* CentOS 7.4, 2 x 40G (XL710) (4 interfaces)
-csi-trex-10,Ubuntu 14,2x10G (ixgbe,4 interfaces)
-csi-trex-17,Fedora 21,	2xE1000
-csi-trex-16,Fedora 23,--vdev and low-end regression
-csi-trex-12, 3 x Intel I350,(3x4=12 interfaces) 
-csi-trex-24,2 x Virtio
-csi-trex-22, 4xi40vf, Virtio
-csi-trex-04, ESXi, 4xvxnet3
-kiwi-02,ASR1K ESP200, 4x ixgbe
-csi-trex-25, 4xixgbe,ASR1K low end
-----
-
-
-
-
-
-
-
-
+see link:
