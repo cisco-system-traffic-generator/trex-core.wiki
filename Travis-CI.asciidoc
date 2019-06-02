@@ -1,0 +1,37 @@
+# TRex wiki
+:toc:
+
+
+## Check your pull request with our setups
+
+Any pull request checked automatically by travis.
+
+The default option is **not running** your commit on our setups, if you want to do so you should include the keyword: `run_this_on_travis` somewhere in your commit message. 
+
+⚠️ Test your code on your local regression tests, only after it passed commit with `run_this_on_travis` keyword. ⚠️ 
+
+Examples:
+
+image::https://user-images.githubusercontent.com/32566733/58762315-9e89f100-8557-11e9-86d1-516ac6f609b8.png[500,500]
+
+image::https://user-images.githubusercontent.com/32566733/58762318-a34ea500-8557-11e9-8521-4671184ebcfa.png[500,500]
+
+## How long is it going to take?
+
+Our setups takes at least 1.5 hours and sometimes can exceed it, our https://github.com/trex-bot[trex-bot] will comment on your pull request when is done.
+
+## How to interpret the results
+See: https://github.com/cisco-system-traffic-generator/trex-core/wiki/Travis-CI-Reports[Travis CI Reports] 
+
+
+## All test results
+
+https://trex-tgn.cisco.com/trex/reports/[All past 30 days reports]
+
+
+## Cancellation 
+
+At this point it is not possible to cancel a running test, please take this into account.
+
+
+
