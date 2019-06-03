@@ -2,7 +2,7 @@
 :toc:
 
 
-## Check your pull request with our setups
+## Check Your Pull Request With Our Setups
 
 Any pull request checked automatically by travis.
 
@@ -16,18 +16,29 @@ image::https://user-images.githubusercontent.com/32566733/58762315-9e89f100-8557
 
 image::https://user-images.githubusercontent.com/32566733/58762318-a34ea500-8557-11e9-8521-4671184ebcfa.png[500,500]
 
-## How long is it going to take?
+After that you should see travis indicator for your test:
 
-Our setups takes at least 1.5 hours and sometimes can exceed it, our https://github.com/trex-bot[trex-bot] will comment on your pull request when is done.
+image::https://user-images.githubusercontent.com/32566733/58780461-b017db00-85e1-11e9-9605-0cee98cbfb56.png[500,500]
+
+* Yellow - Test in progress
+* Red - Test failed 
+* Green - Test passed
+
+## How Long Is It Going To Take?
+
+Our setups takes at least 1.5 hours and sometimes can exceed it, our https://github.com/trex-bot[trex-bot] will comment on your pull request with a link to your results when it's done.
 
 ## How to interpret the results
 See: https://github.com/cisco-system-traffic-generator/trex-core/wiki/Travis-CI-Reports[Travis CI Reports] 
 
 
-## All test results
+## All Test Results
 
 https://trex-tgn.cisco.com/trex/reports/[All past 30 days reports]
 
+## Test Again
+
+If you want to test the same commit again, please make a minor change (add an empty line) and commit again on the same pull request. Travis will notice that and add you to our queue.
 
 ## Cancellation 
 
