@@ -2,13 +2,15 @@
 :toc:
 
 
-## Check Your Pull Request With Our Setups
+## 💻  Check Your Pull Request With Our Setups
 
 Any pull request checked automatically by travis.
 
 The default option is **not running** your commit on our setups, if you want to do so you should include the keyword: `run_this_on_travis` somewhere in your commit message. 
 
-⚠️ Test your code on your local regression tests, only after it passed commit with `run_this_on_travis` keyword. ⚠️ 
+⚠️ Only authorized users can test their code on our servers ⚠️ 
+
+⚠️ Test your code on your local regression tests first, only after it passed commit with `run_this_on_travis` keyword. ⚠️ 
 
 Examples:
 
@@ -24,25 +26,26 @@ image::https://user-images.githubusercontent.com/32566733/58780461-b017db00-85e1
 * Red - Test failed 
 * Green - Test passed
 
-## How Long Is It Going To Take?
+## ⏳ How Long Is It Going To Take?  
 
 Our setups takes at least 1.5 hours and sometimes can exceed it, our https://github.com/trex-bot[trex-bot] will comment on your pull request with a link to your results when it's done.
 
-## How To Interpret The Results
+## 🔍  How To Interpret The Results
 See: https://github.com/cisco-system-traffic-generator/trex-core/wiki/Travis-CI-Reports[Travis CI Reports] 
 
 
-## All Test Results
+## 📜  All Test Results
 
 https://trex-tgn.cisco.com/trex/reports/[All past 30 days reports]
 
-## Test Again
+## ↩️ Test Again 
 
 If you want to test the same commit again, please make a minor change (add an empty line) and commit again on the same pull request. Travis will notice that and add you to our queue.
 
-## Cancellation 
+## ❌  Cancellation 
 
 At this point it is not possible to cancel a running test, please take this into account.
 
+## 🚫  I'm Not On The Whitelist
 
-
+In case you are not on our whitelist of authorized users you can't run travis test. If you want to be on the list please contact the repository admin. 
