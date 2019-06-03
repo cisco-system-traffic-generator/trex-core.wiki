@@ -8,9 +8,9 @@ Any pull request checked automatically by travis.
 
 The default option is **not running** your commit on our setups, if you want to do so you should include the keyword: `run_this_on_travis` somewhere in your commit message. 
 
-⚠️ Only authorized users can test their code on our servers ⚠️ 
+⚠️ Only authorized users can test their code on our servers
 
-⚠️ Test your code on your local regression tests first, only after it passed commit with `run_this_on_travis` keyword. ⚠️ 
+⚠️ Test your code on your local regression tests first, only after it passed commit with `run_this_on_travis` keyword.
 
 Examples:
 
