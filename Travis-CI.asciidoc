@@ -1,4 +1,4 @@
-# Travis CI
+# Working With Travis CI
 :toc:
 
 
@@ -28,7 +28,7 @@ image::https://user-images.githubusercontent.com/32566733/58780461-b017db00-85e1
 
 Our setups takes at least 1.5 hours and sometimes can exceed it, our https://github.com/trex-bot[trex-bot] will comment on your pull request with a link to your results when it's done.
 
-## How to interpret the results
+## How To Interpret The Results
 See: https://github.com/cisco-system-traffic-generator/trex-core/wiki/Travis-CI-Reports[Travis CI Reports] 
 
 
