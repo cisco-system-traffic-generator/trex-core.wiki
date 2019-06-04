@@ -1,13 +1,26 @@
 *gcc7* works better with  Sanitizer  mode
 
-# Compile with Sanitizer 
+
+
+
+# Compile with Sanitizer (both simulator and trex server) 
 
 ----
 ./b configure --gcc7 --sanitized
 ./b clean build build
 ----
 
-# Server run from Console
+# Simulator 
+
+----
+
+./bp-sim-64 --ut --gtest_filter="gt_tcp.*"
+./run_functional_tests -t test_astf_caps
+  
+----
+
+
+# TRex Server run from Console
 
 -------
 
