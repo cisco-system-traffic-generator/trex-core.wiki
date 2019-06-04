@@ -1,0 +1,47 @@
+*gcc7* works better with  Sanitizer  mode
+
+# Compile with Sanitizer 
+
+----
+./b configure --gcc7 --sanitized
+./b clean build build
+----
+
+# Server run from Console
+
+-------
+
+$sudo ./t-rex-64 --astf -i -c 7 --iom 0
+The ports are bound/configured.
+
+*******************************************************
+
+***** Sanitized binary - Expect lower performance *****
+
+
+*******************************************************
+Starting  TRex v2.56 please wait  ... 
+
+-------
+
+
+
+# ASTF Typical test
+
+-----
+
+>start -f astf/res.py -m 1  -t size=32,clients=65000,servers=65000,templates=4096
+>stop  # wait for it to stop
+>shutdown
+
+-----
+
+The teardown should be clean 
+
+-----
+
+..
+ *** TRex is shutting down - cause: 'CTRL + C detected'
+ All cores stopped !! 
+
+-----
