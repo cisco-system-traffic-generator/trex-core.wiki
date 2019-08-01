@@ -15,6 +15,39 @@ $./b configure  (only once)
 $./b build
 ----
 
+= How to index for vscode 
+
+Install clang-tools/clang-8
+
+[source]
+----
+apt-get install clang-8 lldb-8 lld-8 clang-tools-8
+----
+
+[source]
+----
+$cd linux_dpdk
+$CC=clang-8  CXX=clang++-8 ./b configure
+$./b build
+----
+
+This will create compile_commands.json under linux_dpdk/build_dpdk/
+
+[source]
+----
+
+	"settings": {
+		
+		"clangd.arguments": [
+			"-background-index",
+			"--compile-commands-dir=linux_dpdk/build_dpdk"
+		],
+
+----
+
+
+
+
 Build Output will be in "scripts" folder
 
 == more options
