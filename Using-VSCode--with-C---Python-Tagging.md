@@ -67,6 +67,12 @@ I[13:01:33.526] <-- textDocument/documentSymbol(55)
 
 The file .env in root will make the tagging work
 
-
+.env
+```
+$more .env
+# python path 
+PYTHONPATH="scripts/automation/trex_control_plane/interactive/:scripts/automation/:scripts/external_libs/scapy-2.3.1/python3:scrip
+ts/external_libs/dpkt-1.9.1:scripts/external_libs/repoze:scripts/external_libs/simpy-3.0.10"
+```
 
 
