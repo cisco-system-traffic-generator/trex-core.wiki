@@ -7,7 +7,7 @@
 * [Python](https://marketplace.visualstudio.com/items?itemName=ms-python.python)
 * [vscode-clanged](https://marketplace.visualstudio.com/items?itemName=llvm-vs-code-extensions.vscode-clangd)
 
-# C++ Tagging using clangd
+# C++ Tagging using clangd-10
 
 ## build from scratch LLVM-clangd-10 
 
@@ -62,6 +62,40 @@ I[13:01:33.525] Updating file /auto/srg-sce-swinfra-/trex-core/src/stx/astf/trex
 I[13:01:33.526] <-- textDocument/documentSymbol(55)
 
 ```
+
+
+# C++ Tagging using ccls 
+
+It works much better as it index the workspace once (a few seconds) and then it is ready and fast!
+
+See how to build [ccls](https://github.com/MaskRay/ccls/) (requires clang library, and new gcc7.4>) 
+
+.Workspace configuration
+```
+"ccls.misc.compilationDatabaseDirectory" :"linux_dpdk/build_dpdk/",
+```
+
+.Global configuration 
+```
+     "ccls.launch.command": "/scratch/ccls",
+    "ccls.cache.directory": "/ccls_cache/",
+    "ccls.highlighting.enabled.types": true,
+    "ccls.highlighting.enabled.freeStandingFunctions": true,
+    "ccls.highlighting.enabled.memberFunctions": true,
+    "ccls.highlighting.enabled.freeStandingVariables": true,
+    "ccls.highlighting.enabled.memberVariables": true,
+    "ccls.highlighting.enabled.namespaces": true,
+    "ccls.highlighting.enabled.macros": true,
+    "ccls.highlighting.enabled.enums": true,
+    "ccls.highlighting.enabled.typeAliases": true,
+    "ccls.highlighting.enabled.enumConstants": true,
+    "ccls.highlighting.enabled.staticMemberFunctions": true,
+    "ccls.highlighting.enabled.parameters": true,
+    "ccls.highlighting.enabled.templateParameters": true,
+    "ccls.highlighting.enabled.staticMemberVariables": true,
+    "ccls.highlighting.enabled.globalVariables": true,
+```
+
 
 # Python Tagging
 
