@@ -113,7 +113,7 @@ cp ./build/build/drivers/net/mlx5/mlx5_autoconf.h ~/.
 cd ~
 sudo apt-get install -y python3-distutils
 sudo apt install zlib1g-dev
-git clone https://github.com/cisco-system-traffic-generator/trex-core.git
+git clone https://github.com/cisco-system-traffic-generator/trex-core.git # better to take a latest label and not the latest 
 # To compile DPDK (TAP, MLX4, MLX5) on the machine natively
 # Copy in the autoconf files from DPDK build.
 # In TAP dir (src/dpdk/drivers/net/tap) switch all #include <linux_tap/> to <linux/>
