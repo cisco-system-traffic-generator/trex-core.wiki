@@ -1,8 +1,8 @@
 
-== Build Ubuntu VM in Azure
+TRex package is built with DPDK mlx5/tap driver bind to CentOs kernel headers. It won't work with a different kernel (e.g. Ubuntu that has newer kernel)
+To support different kernel API version the following steps should be followed 
 
-TRex package is built for MLX5 driver supporting CentOs kernel and tap kernel 
-Top support different kernel version follows the these steps 
+== Build Ubuntu VM in Azure
 
 ----
 az vm create --resource-group mygroup --location eastus --name TrexUbuntuOs --image UbuntuLTS --size Standard_F16s_v2 --admin-username testing --admin-password example --nics myNIC1 myNIC2 myNIC3
