@@ -227,3 +227,38 @@ tui> start -f stl/bench.py -t vm=cached,size=1518 -m 230kpps --port 0 1 --force
  ----
 ./ndr.bash --python3 --port 0 1 -c 1 1 -fe cached  -x 10 -t 60 -v --force-map -ld --pdr 0.01 -size 1514 -ti 'PDR_0.01_1518_byte_bi-directional' --bi-dir
 ----
+
+
+tui> start -f stl/bench.py -t vm=cached,size=imix -m 1mpps --port 0 1 --force
+
+.TUI output 
+----
+   port    |         0         |         1         |       total      
+-----------+-------------------+-------------------+------------------
+owner      |         azureuser |         azureuser |                  
+link       |                UP |                UP |                  
+state      |      TRANSMITTING |      TRANSMITTING |                  
+speed      |           40 Gb/s |           40 Gb/s |                  
+CPU util.  |            15.23% |            15.23% |                  
+--         |                   |                   |                  
+Tx bps L2  |         3.04 Gbps |         3.04 Gbps |         6.08 Gbps
+Tx bps L1  |          3.2 Gbps |          3.2 Gbps |          6.4 Gbps
+Tx pps     |            1 Mpps |            1 Mpps |            2 Mpps
+Line Util. |               8 % |               8 % |                  
+---        |                   |                   |                  
+Rx bps     |         3.04 Gbps |         3.04 Gbps |         6.08 Gbps
+Rx pps     |            1 Mpps |            1 Mpps |            2 Mpps
+----       |                   |                   |                  
+opackets   |          14529463 |          14529417 |          29058880
+ipackets   |          14528604 |          14528705 |          29057309
+obytes     |        5521195940 |        5521179078 |       11042375018
+ibytes     |        5520871800 |        5520908626 |       11041780426
+tx-pkts    |       14.53 Mpkts |       14.53 Mpkts |       29.06 Mpkts
+rx-pkts    |       14.53 Mpkts |       14.53 Mpkts |       29.06 Mpkts
+tx-bytes   |           5.52 GB |           5.52 GB |          11.04 GB
+rx-bytes   |           5.52 GB |           5.52 GB |          11.04 GB
+-----      |                   |                   |                  
+oerrors    |                 0 |                 0 |                 0
+ierrors    |                 0 |                 0 |                 0  
+ 
+----
