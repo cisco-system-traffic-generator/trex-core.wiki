@@ -2,20 +2,38 @@
 TRex package is built with DPDK mlx5/tap driver bind to CentOs kernel headers. It won't work with a different kernel (e.g. Ubuntu that has newer kernel)
 To support different kernel API version the following steps should be followed 
 
+NOTE:TRex does not work from V2.80 and up due to DPDK 20.02. It is not clear why. The last version that works is v2.79 (with DPDK 19.05)
+
+NOTE: Azure change the distro and IO model over time, so the following procedure has more chances to work. 
+
 == Build Ubuntu VM in Azure
 
 ----
-az vm create --resource-group mygroup --location eastus --name TrexUbuntuOs --image UbuntuLTS --size Standard_F16s_v2 --admin-username testing --admin-password example --nics myNIC1 myNIC2 myNIC3
+az vm create --resource-group rgXYZ --name TrexUbuntuAN --image UbuntuLTS --size Standard_F16s_v2 --admin-username azureuser --admin-password trexTesting --nics ANAutoLinux2_Gi1_NIC ANAutoLinux1_Gi2_NIC ANAutoLinux2_Gi2_NIC
 ----
 
+NOTE: Do not add AN on eth0/management to cut down on mapping confusion with MLX But we may want to add it in the future to cut down interrupts from eth0 that may end up on the TREX cores running at 100%
 
 == Follow Azure DPDK setup steps 
+
+* The Ubuntu Azure kernel provides the best network performance on Azure
 
 see (https://docs.microsoft.com/en-us/azure/virtual-network/setup-dpdk)
 [source,bash]
 ----
+sudo add-apt-repository ppa:canonical-server/dpdk-azure -y
 sudo apt-get update
+sudo apt-get upgrade
+sudo apt-get dist-upgrade
 sudo apt-get install -y librdmacm-dev librdmacm1 build-essential libnuma-dev libmnl-dev
+lsb_release -a
+
+No LSB modules are available.
+Distributor ID: Ubuntu
+Description:    Ubuntu 18.04.4 LTS
+Release:        18.04
+Codename:       bionic
+
 ----
  
 == setup huge pages on reboot
@@ -23,27 +41,113 @@ sudo apt-get install -y librdmacm-dev librdmacm1 build-essential libnuma-dev lib
 [source,bash]
 ----
 sudo vi /etc/default/grub
-# GRUB_CMDLINE_LINUX="hugepages=4096"
+# default_hugepagesz=1GB hugepagesz=1G hugepages=8 transparent_hugepage=never
+# GRUB_CMDLINE_LINUX=" default_hugepagesz=1GB hugepagesz=1G hugepages=8 transparent_hugepage=never "
+
+ 
+cat /etc/default/grub
+
+    # If you change this file, run 'update-grub' afterwards to update
+    # /boot/grub/grub.cfg.
+    # For full documentation of the options in this file, see:
+    #   info -f grub -n 'Simple configuration'
+
+
+
+    GRUB_DEFAULT=0
+    GRUB_TIMEOUT_STYLE=hidden
+    GRUB_TIMEOUT=0
+    GRUB_DISTRIBUTOR=`lsb_release -i -s 2> /dev/null || echo Debian`
+    GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"
+    GRUB_CMDLINE_LINUX=" default_hugepagesz=1GB hugepagesz=1G hugepages=8 transparent_hugepage=never"
+
+    # Uncomment to enable BadRAM filtering, modify to suit your needs
+    # This works with Linux (no patch required) and with any kernel that obtains
+    # the memory map information from GRUB (GNU Mach, kernel of FreeBSD ...)
+
+    #GRUB_BADRAM="0x01234567,0xfefefefe,0x89abcdef,0xefefefef"
+    # Uncomment to disable graphical terminal (grub-pc only)
+
+    #GRUB_TERMINAL=console
+
+    # The resolution used on graphical terminal
+    # note that you can use only modes which your graphic card supports via VBE
+    # you can see them in real GRUB with the command `vbeinfo'
+    #GRUB_GFXMODE=640x480
+
+    # Uncomment if you don't want GRUB to pass "root=UUID=xxx" parameter to Linux
+    #GRUB_DISABLE_LINUX_UUID=true
+
+
+    # Uncomment to disable generation of recovery mode menu entries
+    #GRUB_DISABLE_RECOVERY="true"
+
+
+    # Uncomment to get a beep at grub start
+    #GRUB_INIT_TUNE="480 440 1"
+
+
 sudo update-grub
 sudo vi /etc/fstab
 # nodev /mnt/huge hugetlbfs defaults 0 0
-# prevent renaming of dtapX
+ 
 
+    cat /etc/fstab
+    # CLOUD_IMG: This file was created/modified by the Cloud Image build process
+    UUID=3214843a-f90f-4908-bb0a-4b80480810c1       /        ext4   defaults,discard        0 0
+    UUID=22B8-1E20  /boot/efi       vfat    defaults,discard        0 0
+    nodev /mnt/huge hugetlbfs defaults 0 0
+    /dev/disk/cloud/azure_resource-part1    /mnt    auto    defaults,nofail,x-systemd.requires=cloud-init.service,comment=cloudconfig       0       2
+
+----
+
+== Prevent renaming of dtapX
+
+[source,bash]
+----
 sudo vi /etc/systemd/network/10-dtap.link
+
 # [Match]
 # OriginalName=dtap*
 # [Link]
 # NamePolicy=kernel
-# load drivers on reboot
 
-sudo vi /etc/modules-load.d/modules.conf
+cat /etc/systemd/network/10-dtap.link
+
+    [Match]
+    OriginalName=dtap*
+    [Link]
+    NamePolicy=kernel
+----
+
+== Load Azure drivers on reboot
+
+[source,bash]
+----
+sudo vi /etc/modules-load.d/modules.conf 
 # ib_uverbs
 # mlx4_ib
 # mlx5_ib
-sudo reboot
+
+ 
+
+    cat /etc/modules-load.d/modules.conf
+    # /etc/modules: kernel modules to load at boot time.
+    #
+    # This file contains the names of kernel modules that should be loaded
+    # at boot time, one per line. Lines beginning with "#" are ignored.
+    ib_uverbs
+    mlx4_ib
+    mlx5_ib
 
 ----
 
+== Reboot 
+
+[source,bash]
+----
+>sudo reboot
+----
 
 == After reboot 
 
@@ -69,6 +173,7 @@ sed -ri 's,(MLX._PMD=)n,\1y,' build/.config
 make
 ----
  
+NOTE: if IGB_UIO fails add “-Wno-implicit-fallthrough” to dpdk-19.05/build/build/kernel/linux/igb_uio/Makefile  
 
 == Validate DPDK with testpmd
 
@@ -77,6 +182,9 @@ make
 cd ~/dpdk-19.05/build/app
 sudo ./testpmd -w 0002:00:02.0 -w 0003:00:02.0 --vdev="net_vdev_netvsc0,iface=eth1" --vdev="net_vdev_netvsc1,iface=eth2" -- -i
 # validate dtapX exist (no renaming)
+
+
+#From another shell with test_pmd running verify hv_netvsc ethX and dtapX 
 ifconfig -a | grep flags
 dtap0: flags=4419<UP,BROADCAST,RUNNING,PROMISC,MULTICAST>  mtu 1500
 dtap1: flags=4419<UP,BROADCAST,RUNNING,PROMISC,MULTICAST>  mtu 1500
@@ -113,7 +221,11 @@ cp ./build/build/drivers/net/mlx5/mlx5_autoconf.h ~/.
 cd ~
 sudo apt-get install -y python3-distutils
 sudo apt install zlib1g-dev
-git clone https://github.com/cisco-system-traffic-generator/trex-core.git # better to take a latest label and not the latest 
+git clone https://github.com/cisco-system-traffic-generator/trex-core.git # better to take a latest 
+
+# reset head to v2.79 (TBD Debug issues with DPDK 20.02)
+git reset --hard fe76d22b
+
 # To compile DPDK (TAP, MLX4, MLX5) on the machine natively
 # Copy in the autoconf files from DPDK build.
 # In TAP dir (src/dpdk/drivers/net/tap) switch all #include <linux_tap/> to <linux/>
