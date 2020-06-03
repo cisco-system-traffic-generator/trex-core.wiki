@@ -6,6 +6,8 @@ NOTE:TRex does not work from V2.80 up to v2.81 due to DPDK 20.02 issue. v2.82 sh
 
 NOTE: Azure change the distro and IO model over time, so the following procedure (compile from source) has more chances to work 
 
+NOTE: DPDK 20.02 has an active issue https://github.com/cisco-system-traffic-generator/trex-core/issues/486
+
 == Build Ubuntu VM in Azure
 
 ----
