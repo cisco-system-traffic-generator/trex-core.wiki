@@ -2,9 +2,9 @@
 TRex package is built with DPDK mlx5/tap driver bind to CentOs kernel headers. It won't work with a different kernel (e.g. Ubuntu that has newer kernel)
 To support different kernel API version the following steps should be followed 
 
-NOTE:TRex does not work from V2.80 and up due to DPDK 20.02. It is not clear why. The last version that works is v2.79 (with DPDK 19.05)
+NOTE:TRex does not work from V2.80 up to v2.81 due to DPDK 20.02 issue. v2.82 should work (see below how with DPDK 20.02) and  v2.79 should work with DPDK 19.05.
 
-NOTE: Azure change the distro and IO model over time, so the following procedure has more chances to work. 
+NOTE: Azure change the distro and IO model over time, so the following procedure has more chances to work 
 
 == Build Ubuntu VM in Azure
 
