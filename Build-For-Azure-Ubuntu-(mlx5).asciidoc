@@ -1,10 +1,10 @@
 
-TRex package is built with DPDK mlx5/tap driver bind to CentOs kernel headers. It won't work with a different kernel (e.g. Ubuntu that has newer kernel)
-To support different kernel API version the following steps should be followed 
+TRex package is built with DPDK mlx5/tap driver bind to CentOs kernel headers and it is not supported anymore. It won't work with a different kernel (e.g. Ubuntu that has newer kernel) 
+To support different kernel API version the following steps should be followed.
 
 NOTE:TRex does not work from V2.80 up to v2.81 due to DPDK 20.02 issue. v2.82 should work (see below how with DPDK 20.02) and  v2.79 should work with DPDK 19.05.
 
-NOTE: Azure change the distro and IO model over time, so the following procedure has more chances to work 
+NOTE: Azure change the distro and IO model over time, so the following procedure (compile from source) has more chances to work 
 
 == Build Ubuntu VM in Azure
 
@@ -438,35 +438,32 @@ stty cols 111 rows 45
 cd ~/trex-core/scripts
 ./trex-console
 trex> tui
-tui> start -f stl/bench.py -t vm=cached,size=1518 -m 230kpps --port 0 1 --force
------
- 
-.Run ndr script 
- ----
-./ndr.bash --python3 --port 0 1 -c 1 1 -fe cached  -x 10 -t 60 -v --force-map -ld --pdr 0.01 -size 1514 -ti 'PDR_0.01_1518_byte_bi-directional' --bi-dir
+tui> start -f stl/bench_azure.py -t vm=cached,size=1518 -m 230kpps --port 0 1 --force
+tui> start -f stl/bench_azure.py -t vm=cached,size=imix -m 1mpps --port 0 1 --force
 ----
 
+NOTE: The azure profiles (imix_azure,bench_azure) are not standard imix as we wanted to send 72 bytes UDP packets instead of 64 (+FCS) in the standard. the 64B packets are not optimized in Azure. 
 
-tui> start -f stl/bench.py -t vm=cached,size=imix -m 1mpps --port 0 1 --force
 
 .TUI output 
+[source,bash]
 ----
-   port    |         0         |         1         |       total      
------------+-------------------+-------------------+------------------
+  port    |         0         |         1         |       total      
+  -----------+-------------------+-------------------+------------------
 owner      |         azureuser |         azureuser |                  
 link       |                UP |                UP |                  
 state      |      TRANSMITTING |      TRANSMITTING |                  
-speed      |           40 Gb/s |           40 Gb/s |                  
+speed      |           10 Gb/s |           10 Gb/s |                  
 CPU util.  |            15.23% |            15.23% |                  
---         |                   |                   |                  
+  --         |                   |                   |                  
 Tx bps L2  |         3.04 Gbps |         3.04 Gbps |         6.08 Gbps
 Tx bps L1  |          3.2 Gbps |          3.2 Gbps |          6.4 Gbps
 Tx pps     |            1 Mpps |            1 Mpps |            2 Mpps
 Line Util. |               8 % |               8 % |                  
----        |                   |                   |                  
+  ---        |                   |                   |                  
 Rx bps     |         3.04 Gbps |         3.04 Gbps |         6.08 Gbps
 Rx pps     |            1 Mpps |            1 Mpps |            2 Mpps
-----       |                   |                   |                  
+  ----       |                   |                   |                  
 opackets   |          14529463 |          14529417 |          29058880
 ipackets   |          14528604 |          14528705 |          29057309
 obytes     |        5521195940 |        5521179078 |       11042375018
@@ -475,8 +472,18 @@ tx-pkts    |       14.53 Mpkts |       14.53 Mpkts |       29.06 Mpkts
 rx-pkts    |       14.53 Mpkts |       14.53 Mpkts |       29.06 Mpkts
 tx-bytes   |           5.52 GB |           5.52 GB |          11.04 GB
 rx-bytes   |           5.52 GB |           5.52 GB |          11.04 GB
------      |                   |                   |                  
+  -----      |                   |                   |                  
 oerrors    |                 0 |                 0 |                 0
 ierrors    |                 0 |                 0 |                 0  
  
 ----
+
+
+== Run ndr scripts (new from v2.70)
+
+
+.NDR script
+----
+  ./ndr --stl --port 0 1 -v --profile stl/imix_azure.py  --force-map --pdr 0.1 --bi-dir
+----
+
