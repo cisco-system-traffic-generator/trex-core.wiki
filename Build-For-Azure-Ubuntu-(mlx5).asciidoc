@@ -160,7 +160,7 @@ lsmod | grep ib_uverbs
 ----
  
 
-== Follow Azure DPDK build
+== Follow Azure DPDK build v2.79 including and down 
 
 Build steps to get autoconf files
 
@@ -212,7 +212,6 @@ cp ./build/build/drivers/net/tap/tap_autoconf.h ~/.
 cp ./build/build/drivers/net/mlx4/mlx4_autoconf.h ~/.
 cp ./build/build/drivers/net/mlx5/mlx5_autoconf.h ~/.
 ----
- 
 
 == Setup for build with TREX
 
@@ -261,6 +260,113 @@ modified:   src/dpdk/drivers/net/tap/tap_autoconf.h
 modified:   src/dpdk/drivers/net/tap/tap_netlink.h
 modified:   src/dpdk/drivers/net/tap/tap_tcmsgs.h
 ----
+
+
+
+== Follow Azure DPDK build - v2.82 including and up
+
+This is the patch for dpdk20_02
+https://github.com/cisco-system-traffic-generator/trex-core/commit/d403d9790dd623d5302ed24ef35b75e3c2100eb6
+
+
+Build steps to get autoconf files
+
+[source,bash]
+----
+tar xJf dpdk-20.02.tar.xz
+cd ~/dpdk-20.02
+make config T=x86_64-native-linuxapp-gcc
+sed -ri 's,(MLX._PMD=)n,\1y,' build/.config
+make
+----
+ 
+NOTE: if IGB_UIO fails add “-Wno-implicit-fallthrough” to dpdk-19.05/build/build/kernel/linux/igb_uio/Makefile  
+
+== Validate DPDK with testpmd
+
+[source,bash]
+----
+cd ~/dpdk-20.02/build/app
+sudo ./testpmd -w 0002:00:02.0 -w 0003:00:02.0 --vdev="net_vdev_netvsc0,iface=eth1" --vdev="net_vdev_netvsc1,iface=eth2" -- -i
+# validate dtapX exist (no renaming)
+
+
+#From another shell with test_pmd running verify hv_netvsc ethX and dtapX 
+ifconfig -a | grep flags
+dtap0: flags=4419<UP,BROADCAST,RUNNING,PROMISC,MULTICAST>  mtu 1500
+dtap1: flags=4419<UP,BROADCAST,RUNNING,PROMISC,MULTICAST>  mtu 1500
+eth0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
+eth1: flags=4419<UP,BROADCAST,RUNNING,PROMISC,MULTICAST>  mtu 1500
+eth2: flags=4419<UP,BROADCAST,RUNNING,PROMISC,MULTICAST>  mtu 1500
+lo: flags=73<UP,LOOPBACK,RUNNING>  mtu 65536
+rename5: flags=6211<UP,BROADCAST,RUNNING,SLAVE,MULTICAST>  mtu 1500
+rename6: flags=6211<UP,BROADCAST,RUNNING,SLAVE,MULTICAST>  mtu 1500
+----
+ 
+
+== Copy autoconf files 
+
+From DPDK to use with TREX build
+
+[source,bash]
+----
+cd ~/dpdk-20.02/
+find . -name "*autoconf.h"
+./build/build/drivers/net/mlx4/mlx4_autoconf.h
+./build/build/drivers/net/tap/tap_autoconf.h
+./build/build/drivers/common/mlx5/mlx5_autoconf.h
+
+cp ./build/build/drivers/net/mlx4/mlx4_autoconf.h ~/.
+cp ./build/build/drivers/net/tap/tap_autoconf.h ~/.
+cp ./build/build/drivers/common/mlx5/mlx5_autoconf.h ~/.
+----
+ 
+== Setup for build with TREX
+
+[source,bash]
+----
+cd ~
+sudo apt-get install -y python3-distutils
+sudo apt install zlib1g-dev
+git clone https://github.com/cisco-system-traffic-generator/trex-core.git # better to take a latest 
+
+# To compile DPDK (TAP, MLX4, MLX5) on the machine natively
+# Copy in the autoconf files from DPDK build.
+# In TAP dir (src/dpdk/drivers/net/tap) switch all #include <linux_tap/> to <linux/>
+# Manually edit linux_dpdk/ws_main.py to set check_ofed to true and remove MLX4 define
+# (see diffs below)
+----
+ 
+.Copy the files 
+[source,bash]
+----
+cd ~/trex-core
+cp ~/tap_autoconf.h src/dpdk/drivers/net/tap/tap_autoconf.h
+cp ~/mlx4_autoconf.h src/dpdk/drivers/net/mlx4/mlx4_autoconf.h
+cp ~/mlx5_autoconf.h src/dpdk/drivers/common/mlx5/mlx5_autoconf.h
+cd src/dpdk/drivers/net/tap
+sed -i 's/linux_tap/linux/g' *
+cd ~/trex-core
+---- 
+
+.status
+----
+git status
+----
+
+[source,bash]
+----
+modified:   linux_dpdk/ws_main.py
+modified:   src/dpdk/drivers/common/mlx5/mlx5_autoconf.h
+modified:   src/dpdk/drivers/net/mlx4/mlx4_autoconf.h
+modified:   src/dpdk/drivers/net/tap/rte_eth_tap.c
+modified:   src/dpdk/drivers/net/tap/rte_eth_tap.h
+modified:   src/dpdk/drivers/net/tap/tap_autoconf.h
+modified:   src/dpdk/drivers/net/tap/tap_netlink.h
+modified:   src/dpdk/drivers/net/tap/tap_tcmsgs.h
+----
+
+== Follow Azure DPDK build - common 
 
 .Diff 
 [source,python]
