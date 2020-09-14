@@ -1,0 +1,12 @@
+* TRex version 2.80+
+* Recommended instance ```c5n.2xlarge```,```c5n.4xlarge```, ```c5n.9xlarge```. 
+  Other instance might have a watchdog 
+see link:https://github.com/amzn/amzn-drivers/issues/140[issue-140]
+
+* STL
+** No known limitation 
+* ASTF 
+** Add ```—lro-disable```
+** Multi-core is not supported due to RSS driver limitation see link:https://github.com/cisco-system-traffic-generator/trex-core/issues/509[issue-509]. They works to add support.
+
+
