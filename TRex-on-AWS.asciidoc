@@ -7,6 +7,6 @@ see link:https://github.com/amzn/amzn-drivers/issues/140[issue-140]
 ** No known limitation 
 * ASTF 
 ** Add ```—lro-disable```
-** Multi-core is not supported due to RSS driver limitation see link:https://github.com/cisco-system-traffic-generator/trex-core/issues/509[issue-509]. They works to add support.
+** Multi-core is not supported due to RSS driver limitation see link:https://github.com/cisco-system-traffic-generator/trex-core/issues/509[issue-509]. They works to add support. a workaround is to add more interfaces betwean the DUT and TRex
 
 
