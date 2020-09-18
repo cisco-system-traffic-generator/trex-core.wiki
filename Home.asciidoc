@@ -3,7 +3,7 @@
 
 = Release Notes
 
-link:http://trex-tgn.cisco.com/trex/doc/release_notes.html[release-notes-html]
+link:https://trex-tgn.cisco.com/trex/doc/release_notes.html[release-notes-html]
 
 
 = How to build TRex
