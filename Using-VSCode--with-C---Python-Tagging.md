@@ -66,6 +66,9 @@ I[13:01:33.526] <-- textDocument/documentSymbol(55)
 
 # C++ Tagging using ccls 
 
+first you should build one of the target and make sure you have ```linux_dpdk/build_dpdk/ compile_commands.json``` 
+else build ```./b build  --target=_t-rex-64``` without this file ccls won't work 
+
 It works much better as it index the workspace once (a few seconds) and then it is ready and fast!
 
 See how to build [ccls](https://github.com/MaskRay/ccls/) (requires clang library, and new gcc7.4>) 
