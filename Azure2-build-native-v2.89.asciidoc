@@ -1,0 +1,47 @@
+== build from source  ==
+
+* Add --tap to configure phase 
+
+```
+./b configure --tap 
+./b build
+```
+
+== run azure_trex_setup.sh  ==
+
+run ```scripts/azure_trex_setup.sh```
+
+== build trex_cfg.yaml  ==
+
+
+```
+cat /etc/trex_cfg.yaml
+
+- version: 2
+  interfaces: ['d924:00:02.0', 'f510:00:02.0']
+  ext_dpdk_opt: ['--vdev=net_vdev_netvsc0,ignore=0', '--vdev=net_vdev_netvsc1,ignore=0']
+  interfaces_vdevs : ['000d3a9b-73fd-000d-3a9b-73fd000d3a9b','000d3a9b-7b26-000d-3a9b-7b26000d3a9b']
+  rx_desc : 1024
+  tx_desc : 1024
+  port_bandwidth_gb : 10
+  port_speed : 10000
+  port_info:
+      - ip: 10.90.23.101
+        default_gw: 10.90.23.202
+      - ip: 10.90.130.101
+        default_gw: 10.90.130.202
+
+  platform:
+      master_thread_id: 0
+      latency_thread_id: 2
+      dual_if:
+        - socket: 0
+          threads: [4, 6, 8, 10]
+``` 
+
+== run it  ==
+
+`` $sudo ./t-rex-64 -i -c 2 -v 7 --no-ofed-check ```
+
+
+
