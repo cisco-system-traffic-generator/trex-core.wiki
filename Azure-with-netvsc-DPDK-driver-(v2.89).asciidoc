@@ -30,7 +30,7 @@ Codename:       bionic
 
 ----
  
-== setup huge pages on reboot
+== Setup huge pages on reboot
 
 [source,bash]
 ----
@@ -113,14 +113,14 @@ cat /etc/modules-load.d/modules.conf
 
 ----
 
-== Reboot 
+== Reboot VM
 
 [source,bash]
 ----
 sudo reboot
 ----
 
-== After reboot 
+== After reboot of VM
 
 Validate huge pages and Infiniband drivers are loaded
 
@@ -130,17 +130,17 @@ cat /proc/meminfo | grep Huge
 lsmod | grep ib_uverbs
 ----
  
-== NETVSC PMD supported  (instead of Failsafe/TAP) with TREX v2.89 includes DPDK 21.02 
+== NETVSC PMD supported (instead of Failsafe/TAP) with TREX v2.89 includes DPDK 21.02 
 
 NOTE: MLX4/CX-3 in latest TREX with DPDK21.02 was disabled (Seems like it can be re-enabled as still supported driver in DPDK 21.02).
 
 For details on NETVSC see (https://doc.dpdk.org/guides-21.02/nics/netvsc.html)
 
-Need to load uio_hv_generic and unbind eth1/eth2 interfaces from the kernel so TREX can bind to eth1/eth2
+For hv_netvsc interfaces need to load uio_hv_generic and unbind eth1/eth2 interfaces from the kernel so TREX can bind to eth1/eth2
 
 Example script added below to assist with this process.
 
-== For Azure need to configure and build to use installed RDMA-CORE libs
+== For Azure need to configure and build to use Azure installed RDMA-CORE libs
 
 == Setup for build with TREX
 
@@ -205,7 +205,7 @@ f8615163-df3e-46c5-913f-f2d2f965ed0e
 
 == Create trex_cfg.yaml for the system
 
-Need to update trex_cfg.yaml based on MLX PCI address and UUIDs for hv_netvsc interfaces.
+Need to update trex_cfg.yaml based on MLX PCI address and the UUIDs for hv_netvsc interfaces.
 Also IP addresses and GWs are specific to VM setup and only examples.
 
 [source,bash]
@@ -250,7 +250,7 @@ sudo ethtool -K enP8576s3 tso off gro off gso off
 ----
 
 == Run TREX
-With NETVSC not limited to “-c 1”
+With NETVSC PMD in Azure not limited to “-c 1”
 
 [source,bash]
 ----
