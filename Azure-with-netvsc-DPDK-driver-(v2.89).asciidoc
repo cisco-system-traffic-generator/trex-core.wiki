@@ -314,3 +314,179 @@ oerrors    |                 0 |                 0 |                 0
 ierrors    |                 0 |                 0 |                 0 
  
 ----
+
+== Verify xstats from NetVSC to ensure most of the traffic is RX/TX from the MLX VF
+
+[source,bash]
+----
+trex>stats --xz
+Xstats
+
+            Name:              |     Port 0:     |     Port 1:     
+-------------------------------+-----------------+----------------
+rx_good_packets                |      1091960901 |      1091939757 
+tx_good_packets                |      1092492287 |      1092492431 
+rx_good_bytes                  |   1648860943830 |   1648829019170 
+tx_good_bytes                  |   1649663337420 |   1649663554860 
+rx_missed_errors               |               0 |               0 
+rx_errors                      |               0 |               0 
+tx_errors                      |               0 |               0 
+rx_mbuf_allocation_errors      |               0 |               0 
+rx_q0_packets                  |          144891 |               3 
+rx_q0_bytes                    |       218772900 |             360 
+rx_q0_errors                   |               0 |               0 
+rx_q1_packets                  |               3 |          188725 
+rx_q1_bytes                    |             360 |       284965020 
+rx_q1_errors                   |               0 |               0 
+tx_q0_packets                  |               0 |               0 
+tx_q0_bytes                    |               0 |               0 
+tx_q1_packets                  |               0 |               0 
+tx_q1_bytes                    |               0 |               0 
+tx_q2_packets                  |               0 |               0 
+tx_q2_bytes                    |               0 |               0 
+tx_q3_packets                  |               0 |               0 
+tx_q3_bytes                    |               0 |               0 
+tx_q0_good_packets             |               0 |               0 
+tx_q0_good_bytes               |               0 |               0 
+tx_q0_errors                   |               0 |               0 
+tx_q0_ring full                |               0 |               0 
+tx_q0_channel full             |               0 |               0 
+tx_q0_multicast_packets        |               0 |               0 
+tx_q0_broadcast_packets        |               0 |               0 
+tx_q0_undersize_packets        |               0 |               0 
+tx_q0_size_64_packets          |               0 |               0 
+tx_q0_size_65_127_packets      |               0 |               0 
+tx_q0_size_128_255_packets     |               0 |               0 
+tx_q0_size_256_511_packets     |               0 |               0 
+tx_q0_size_512_1023_packets    |               0 |               0 
+tx_q0_size_1024_1518_packets   |               0 |               0 
+tx_q0_size_1519_max_packets    |               0 |               0 
+tx_q1_good_packets             |               0 |               0 
+tx_q1_good_bytes               |               0 |               0 
+tx_q1_errors                   |               0 |               0 
+tx_q1_ring full                |               0 |               0 
+tx_q1_channel full             |               0 |               0 
+tx_q1_multicast_packets        |               0 |               0 
+tx_q1_broadcast_packets        |               0 |               0 
+tx_q1_undersize_packets        |               0 |               0 
+tx_q1_size_64_packets          |               0 |               0 
+tx_q1_size_65_127_packets      |               0 |               0 
+tx_q1_size_128_255_packets     |               0 |               0 
+tx_q1_size_256_511_packets     |               0 |               0 
+tx_q1_size_512_1023_packets    |               0 |               0 
+tx_q1_size_1024_1518_packets   |               0 |               0 
+tx_q1_size_1519_max_packets    |               0 |               0 
+tx_q2_good_packets             |               0 |               0 
+tx_q2_good_bytes               |               0 |               0 
+tx_q2_errors                   |               0 |               0 
+tx_q2_ring full                |               0 |               0 
+tx_q2_channel full             |               0 |               0 
+tx_q2_multicast_packets        |               0 |               0 
+tx_q2_broadcast_packets        |               0 |               0 
+tx_q2_undersize_packets        |               0 |               0 
+tx_q2_size_64_packets          |               0 |               0 
+tx_q2_size_65_127_packets      |               0 |               0 
+tx_q2_size_128_255_packets     |               0 |               0 
+tx_q2_size_256_511_packets     |               0 |               0 
+tx_q2_size_512_1023_packets    |               0 |               0 
+tx_q2_size_1024_1518_packets   |               0 |               0 
+tx_q2_size_1519_max_packets    |               0 |               0 
+tx_q3_good_packets             |               0 |               0 
+tx_q3_good_bytes               |               0 |               0 
+tx_q3_errors                   |               0 |               0 
+tx_q3_ring full                |               0 |               0 
+tx_q3_channel full             |               0 |               0 
+tx_q3_multicast_packets        |               0 |               0 
+tx_q3_broadcast_packets        |               0 |               0 
+tx_q3_undersize_packets        |               0 |               0 
+tx_q3_size_64_packets          |               0 |               0 
+tx_q3_size_65_127_packets      |               0 |               0 
+tx_q3_size_128_255_packets     |               0 |               0 
+tx_q3_size_256_511_packets     |               0 |               0 
+tx_q3_size_512_1023_packets    |               0 |               0 
+tx_q3_size_1024_1518_packets   |               0 |               0 
+tx_q3_size_1519_max_packets    |               0 |               0 
+rx_q0_good_packets             |          144891 |               3 
+rx_q0_good_bytes               |       218772900 |             360 
+rx_q0_ring full                |               0 |               0 
+rx_q0_channel full             |               0 |               0 
+rx_q0_multicast_packets        |               0 |               0 
+rx_q0_broadcast_packets        |               0 |               0 
+rx_q0_undersize_packets        |               0 |               0 
+rx_q0_size_64_packets          |               0 |               0 
+rx_q0_size_65_127_packets      |               9 |               3 
+rx_q0_size_128_255_packets     |               0 |               0 
+rx_q0_size_256_511_packets     |               0 |               0 
+rx_q0_size_512_1023_packets    |               0 |               0 
+rx_q0_size_1024_1518_packets   |          144882 |               0 
+rx_q0_size_1519_max_packets    |               0 |               0 
+rx_q1_good_packets             |               3 |          188725 
+rx_q1_good_bytes               |             360 |       284965020 
+rx_q1_ring full                |               0 |               0 
+rx_q1_channel full             |               0 |               0 
+rx_q1_multicast_packets        |               0 |               0 
+rx_q1_broadcast_packets        |               0 |               0 
+rx_q1_undersize_packets        |               0 |               0 
+rx_q1_size_64_packets          |               0 |               0 
+rx_q1_size_65_127_packets      |               3 |               7 
+rx_q1_size_128_255_packets     |               0 |               0 
+rx_q1_size_256_511_packets     |               0 |               0 
+rx_q1_size_512_1023_packets    |               0 |               0 
+rx_q1_size_1024_1518_packets   |               0 |          188718 
+rx_q1_size_1519_max_packets    |               0 |               0 
+vf_rx_good_packets             |      1091815995 |      1091751029 
+vf_tx_good_packets             |      1092492287 |      1092492431 
+vf_rx_good_bytes               |   1648642152450 |   1648544053790 
+vf_tx_good_bytes               |   1649663337420 |   1649663554860 
+vf_rx_missed_errors            |               0 |               0 
+vf_rx_errors                   |               0 |               0 
+vf_tx_errors                   |               0 |               0 
+vf_rx_mbuf_allocation_errors   |               0 |               0 
+vf_rx_q0_packets               |      1091815995 |               0 
+vf_rx_q0_bytes                 |   1648642152450 |               0 
+vf_rx_q0_errors                |               0 |               0 
+vf_rx_q1_packets               |               0 |      1091751029 
+vf_rx_q1_bytes                 |               0 |   1648544053790 
+vf_rx_q1_errors                |               0 |               0 
+vf_tx_q0_packets               |       546242717 |       546242781 
+vf_tx_q0_bytes                 |    824826486720 |    824826583360 
+vf_tx_q1_packets               |       546249570 |       546249650 
+vf_tx_q1_bytes                 |    824836850700 |    824836971500 
+vf_tx_q2_packets               |               0 |               0 
+vf_tx_q2_bytes                 |               0 |               0 
+vf_tx_q3_packets               |               0 |               0 
+vf_tx_q3_bytes                 |               0 |               0 
+vf_rx_wqe_errors               |               0 |               0 
+vf_rx_unicast_packets          |      1091815853 |      1091750922 
+vf_rx_unicast_bytes            |   1648641931990 |   1648543892220 
+vf_tx_unicast_packets          |      1092492148 |      1092492348 
+vf_tx_unicast_bytes            |   1649663143480 |   1649663442460 
+vf_rx_multicast_packets        |               0 |               0 
+vf_rx_multicast_bytes          |               0 |               0 
+vf_tx_multicast_packets        |               0 |               0 
+vf_tx_multicast_bytes          |               0 |               0 
+vf_rx_broadcast_packets        |               0 |               0 
+vf_rx_broadcast_bytes          |               0 |               0 
+vf_tx_broadcast_packets        |              11 |              11 
+vf_tx_broadcast_bytes          |             660 |             660 
+vf_tx_phy_packets              |               0 |               0 
+vf_rx_phy_packets              |               0 |               0 
+vf_rx_phy_crc_errors           |               0 |               0 
+vf_tx_phy_bytes                |               0 |               0 
+vf_rx_phy_bytes                |               0 |               0 
+vf_rx_phy_in_range_len_error   |               0 |               0 
+vf_rx_phy_symbol_errors        |               0 |               0 
+vf_rx_phy_discard_packets      |               0 |               0 
+vf_tx_phy_discard_packets      |               0 |               0 
+vf_tx_phy_errors               |               0 |               0 
+vf_rx_out_of_buffer            |               0 |               0 
+vf_tx_pp_missed_interrupt_er   |               0 |               0 
+vf_tx_pp_rearm_queue_errors    |               0 |               0 
+vf_tx_pp_clock_queue_errors    |               0 |               0 
+vf_tx_pp_timestamp_past_erro   |               0 |               0 
+vf_tx_pp_timestamp_future_er   |               0 |               0 
+vf_tx_pp_jitter                |               0 |               0 
+vf_tx_pp_wander                |               0 |               0 
+vf_tx_pp_sync_lost             |               0 |               0 
+
+----
