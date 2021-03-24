@@ -189,7 +189,7 @@ cat ./azure_trex_setup.sh
     echo $DEV_UUID | sudo tee /sys/bus/vmbus/drivers/hv_netvsc/unbind
     echo $DEV_UUID | sudo tee /sys/bus/vmbus/drivers/uio_hv_generic/bindcat ./azure_trex_setup.sh
 
----
+----
 
 [source,bash]
 ----
@@ -201,7 +201,7 @@ f8615163-df3e-46c5-913f-f2d2f965ed0e
 000d3a9b-73fd-000d-3a9b-73fd000d3a9b
 000d3a9b-7b26-000d-3a9b-7b26000d3a9b
 000d3a9b-7b26-000d-3a9b-7b26000d3a9b
----
+----
 
 == Create trex_cfg.yaml for the system
 
@@ -213,7 +213,7 @@ Also IP addresses and GWs are specific to VM setup and only examples.
 lspci
 2180:00:02.0 Ethernet controller: Mellanox Technologies MT27710 Family [ConnectX-4 Lx Virtual Function] (rev 80)
 c7e1:00:02.0 Ethernet controller: Mellanox Technologies MT27710 Family [ConnectX-4 Lx Virtual Function] (rev 80)
----
+----
 
 [source,bash]
 ----
@@ -239,7 +239,7 @@ cat /etc/trex_cfg.yaml
         - socket: 0
           threads: [4, 6, 8, 10]
 
----
+----
 
 Turn off TSO for MLX devices
 
