@@ -1,3 +1,5 @@
+netvsc is the new model in Azure that replace failsafe and has the same performance and VF acceleration with multi-core support. 
+
 == Build Ubuntu VM in Azure
 
 ----
