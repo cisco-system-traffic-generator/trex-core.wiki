@@ -128,18 +128,18 @@ Presentation-html: link:[http://trex-tgn.cisco.com/trex/doc/trex_preso.html]
 
 = Manual
 
-link:http://trex-tgn.cisco.com/trex/doc/trex_manual.html[manual-html]
+link:https://trex-tgn.cisco.com/trex/doc/trex_manual.html[manual-html]
 
-link:http://trex-tgn.cisco.com/trex/doc/trex_book.pdf[manual-pdf]
+link:https://trex-tgn.cisco.com/trex/doc/trex_book.pdf[manual-pdf]
 
 = Download
-link:http://trex-tgn.cisco.com/trex/release/latest[latest-pkg]
+link:https://trex-tgn.cisco.com/trex/release/latest[latest-pkg]
 
 = TRex on your laptop (using VirtualBox OVA)
 
-link:http://trex-tgn.cisco.com/trex/doc/trex_vm_manual.html[manual-html]
+link:https://trex-tgn.cisco.com/trex/doc/trex_vm_manual.html[manual-html]
 
-link:http://trex-tgn.cisco.com/trex/doc/trex_vm_manual.pdf[manual-pdf]
+link:https://trex-tgn.cisco.com/trex/doc/trex_vm_manual.pdf[manual-pdf]
 
 = TRex Sandbox 
 
@@ -147,9 +147,9 @@ link:https://devnetsandbox.cisco.com/RM/Diagram/Index/2ec5952d-8bc5-4096-b327-c2
 
 = Python API
 
-link:http://trex-tgn.cisco.com/trex/doc/trex_control_plane_design_phase1.html[Overview]
+link:https://trex-tgn.cisco.com/trex/doc/trex_control_plane_design_phase1.html[Overview]
 
-link:http://trex-tgn.cisco.com/trex/doc/cp_docs[python-html]
+link:https://trex-tgn.cisco.com/trex/doc/cp_docs[python-html]
 
 = Running regression
 
