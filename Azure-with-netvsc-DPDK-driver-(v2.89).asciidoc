@@ -222,7 +222,7 @@ c7e1:00:02.0 Ethernet controller: Mellanox Technologies MT27710 Family [ConnectX
 cat /etc/trex_cfg.yaml 
 - version: 2
   interfaces: ['2180:00:02.0', 'c7e1:00:02.0']
-  ext_dpdk_opt: ['--vdev=net_vdev_netvsc0,ignore=0', '--vdev=net_vdev_netvsc1,ignore=0']
+  ext_dpdk_opt: ['--vdev=net_vdev_netvsc,ignore=0', '--vdev=net_vdev_netvsc,ignore=0']
   interfaces_vdevs : ['000d3a9b-73fd-000d-3a9b-73fd000d3a9b','000d3a9b-7b26-000d-3a9b-7b26000d3a9b']
   rx_desc : 1024
   tx_desc : 1024
